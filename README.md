@@ -6,22 +6,23 @@
 
 | Skill | 版本 | 用途 |
 |---|---|---|
+| [douyin2md](skills/douyin2md/SKILL.md) | 2.1.0 | 将抖音或本地音视频转为 Markdown 逐字稿与总结；支持视频号元数据降级 |
 | [sdd-technical-solution](skills/sdd-technical-solution/SKILL.md) | 1.1.0 | 基于项目需求与外部实践编写技术方案，覆盖不同软件形态和 SDD 工作流 |
 
 [技术方案模板](examples/TechnicalSolution.template.md) · [完整示例](examples/TechnicalSolution.example.md)
 
 ## 一键安装
 
-需要 Git、Node.js 20+ 和 npm。以下示例锁定首个仓库版本，以便复现安装。私有仓库需先配置 GitHub 读取权限。首次安装会通过 npm 下载此仓库，运行仓库中的安装程序。执行前可审阅源文件 install.mjs。
+需要 Git、Node.js 20+ 和 npm。以下示例锁定当前仓库发布版本，以便复现安装。私有仓库需先配置 GitHub 读取权限。首次安装会通过 npm 下载此仓库，运行仓库中的安装程序。执行前可审阅源文件 install.mjs。
 
 ```bash
-npx --yes --package=github:chengxuan2002-droid/handcrafted-skills#v0.1.0 handcrafted-skills --agent codex --skill sdd-technical-solution
+npx --yes --package=github:chengxuan2002-droid/handcrafted-skills#v0.2.0 handcrafted-skills --agent codex --skill sdd-technical-solution
 ```
 
 同时安装到 Codex、Claude Code 及 OpenCode：
 
 ```bash
-npx --yes --package=github:chengxuan2002-droid/handcrafted-skills#v0.1.0 handcrafted-skills --agent codex --agent claude-code --agent opencode --skill sdd-technical-solution
+npx --yes --package=github:chengxuan2002-droid/handcrafted-skills#v0.2.0 handcrafted-skills --agent codex --agent claude-code --agent opencode --skill sdd-technical-solution
 ```
 
 将 `--skill` 的值换成 `all` 可安装仓库全部技能。重复 `--agent` 支持指定多个 Agent。加 `--dry-run` 只显示目标路径；`--list` 列出技能与适配器。不同内容的已安装技能不会被覆盖，升级前先备份或移走旧目录，再执行新版本命令。相同内容重复执行不会写入。
@@ -64,6 +65,26 @@ node install.mjs --agent codex --skill sdd-technical-solution
 ```
 
 也可通过 GitHub Code → Download ZIP 下载整个仓库。解压后进入仓库根目录执行同一 node 命令，无需 npm 依赖或再次联网。若仅需要单个技能，在 Releases 下载对应 ZIP；也可以手动将完整的技能目录复制到上表的技能目录。WorkBuddy、豆包客户端支持上传时，尝试导入该单技能包。
+
+## douyin2md
+
+来源：[原独立仓库](https://github.com/chengxuan2002-droid/douyin2md)，导入基线 [802b3456](https://github.com/chengxuan2002-droid/douyin2md/tree/802b3456f0e0b155639e88ec9b83f1525dcc78c3)。保留全部跟踪文件、原 MIT 许可和版本记录，仅将 SKILL.md 描述中的尖括号占位符替换为文字以兼容 Codex 校验。此处为可独立安装的完整快照，后续同步更新需核对原仓库版本。
+
+```bash
+npx --yes --package=github:chengxuan2002-droid/handcrafted-skills#v0.2.0 handcrafted-skills --agent codex --skill douyin2md
+```
+
+通用安装器仅部署技能文件，不安装 Python、ffmpeg、浏览器、ASR 模型或复制登录凭证。首次使用前，进入安装后的技能目录，按 [原项目说明](skills/douyin2md/README.md) 配置运行环境：
+
+```bash
+cd ~/.agents/skills/douyin2md
+bash bin/douyin2md doctor
+# 使用自己的 Python 虚拟环境安装所需依赖
+python3 -m pip install -e '.[all]'
+python3 -m playwright install chromium  # 需要浏览器采集时
+```
+
+其他 Agent 将路径换为对应安装目录。模型与 API 等配置按 [配置文档](skills/douyin2md/docs/configuration.md) 处理。原始 install.sh 也保留，但建议使用统一安装器部署，避免覆盖现有技能。豆包及 WorkBuddy 可以导入单技能 ZIP，但实际执行 Python、FFmpeg 或浏览器脚本仍取决于客户端的本地工具能力。
 
 ## 调用示例
 

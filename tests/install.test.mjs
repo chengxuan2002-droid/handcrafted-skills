@@ -31,5 +31,10 @@ test('all supported default paths, complete copy, idempotence, conflict and dry 
     const custom=join(home,'custom root');
     assert.equal(run('--target-dir',custom,'--skill','all').status,0);
     assert.ok(existsSync(join(custom,name,'agents','openai.yaml')));
+    for (const path of ['SKILL.md','LICENSE','bin/douyin2md','install.sh','pyproject.toml','scripts/dy_tomd.py','douyin2md/cli.py','config.example.json','docs/configuration.md']) {
+      assert.deepEqual(readFileSync(join(custom,'douyin2md',path)),readFileSync(join('skills','douyin2md',path)));
+    }
+    assert.equal(run('--agent','hermes','--skill','douyin2md').status,0);
+    assert.ok(existsSync(join(home,'.hermes','skills','douyin2md','bin','douyin2md')));
   } finally { rmSync(home,{recursive:true,force:true}); }
 });
