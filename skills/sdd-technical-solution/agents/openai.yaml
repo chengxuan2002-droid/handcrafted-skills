@@ -1,0 +1,4 @@
+interface:
+  display_name: "SDD 项目技术方案"
+  short_description: "按材料内容识别设计依据，按软件类型和 SDD 工作流编写项目技术方案"
+  default_prompt: "请用 $sdd-technical-solution 依据项目中的外部实践和业务目标材料，编写 TechnicalSolution.md，按软件形态设计验收场景，并为首个可交付单元提供适合项目工作流的输入。"
